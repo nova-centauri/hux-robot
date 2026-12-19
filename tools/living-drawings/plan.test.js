@@ -43,17 +43,18 @@ function orderedVersion() {
   return data.versions.find((item) => item.id === 'V1-PROOF');
 }
 
-test('a second wheel order updates the live quantity summary even before purchase cards change', () => {
+test('a second driver order updates the live quantity summary even before purchase cards change', () => {
   const incoming = orderedVersion();
-  assert.equal(quantitySummary(incoming).needed, '1 motor + 1 driver');
-  assert.equal(remainingShoppingList(incoming).find((item) => item.partId === 'pololu-4752').need, '1 more motor');
-  assert.match(quantitySummary(incoming).detail, /first restrained bench channel/);
-  const second = JSON.parse(JSON.stringify(incoming.orders[0]));
-  second.id = 'second-wheel-channel';
-  incoming.orders.push(second);
   assert.deepEqual(purchaseQuantities(incoming)['pololu-4752'], { ordered: 2, planned: 2, missing: 0 });
-  assert.equal(quantitySummary(incoming).needed, '0 motors + 0 drivers');
+  assert.equal(quantitySummary(incoming).needed, '0 motors + 1 driver');
   assert.equal(remainingShoppingList(incoming).some((item) => item.partId === 'pololu-4752'), false);
+  assert.doesNotMatch(quantitySummary(incoming).detail, /full wheel motor\/driver pair is ordered/);
+  const driver = JSON.parse(JSON.stringify(incoming.orders[0]));
+  driver.id = 'second-wheel-driver';
+  driver.items = driver.items.filter((item) => item.partId === 'pololu-4035');
+  incoming.orders.push(driver);
+  assert.deepEqual(purchaseQuantities(incoming)['pololu-4035'], { ordered: 2, planned: 2, missing: 0 });
+  assert.equal(quantitySummary(incoming).needed, '0 motors + 0 drivers');
   assert.match(quantitySummary(incoming).detail, /full wheel motor\/driver pair is ordered/);
   assert.match(quantitySummary(incoming).detail, /2 \/ 2 servos \(0 servos still needed\)/);
   assert.doesNotMatch(quantitySummary(incoming).detail, /first restrained bench channel|second wheel channel is still required/);

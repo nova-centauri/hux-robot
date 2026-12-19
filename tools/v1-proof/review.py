@@ -140,7 +140,7 @@ def purchase_lines(c, plan):
               f"| Shipping, tax and import-charge allowance | {money(remaining['shippingTax'])} |",
               f"| Repair and overrun reserve retained | {money(c['budget']['repair_contingency_usd'])} |",
               f"| **Remaining against the planning ceiling** | **{money(remaining['total'])}** |", "",
-              "On 2026-10-16, the hip drive allowance left the plan, and the servo row became the paid servo cost. The $77.62 difference moved to the repair and overrun reserve, so the planning ceiling stays $900. Refer to the inventory for the receipt status. The encoder level conversion, current-limit passives, wheels/hubs, protected power and wire harness still need confirmation. Bench-supply ratings remain unconfirmed. Historical carts and unassigned V0-GENESIS parts are not recorded V1-PROOF spend.", ""]
+              "On 2026-10-16, the hip drive allowance left the plan, and the servo row became the paid servo cost. The $77.62 difference moved to the repair and overrun reserve, so the planning ceiling stays $900. The wheels, the hubs and the level shifters are received. The current-limit passives, the protected power and the rest of the wire harness still need confirmation. Bench-supply ratings remain unconfirmed. Historical carts and unassigned V0-GENESIS parts are not recorded V1-PROOF spend.", ""]
     version = next(version for version in plan["versions"] if version["id"] == "V1-PROOF")
     if version.get("shoppingList"):
         lines += ["## Remaining shopping list", "", version["shoppingSummary"], "",

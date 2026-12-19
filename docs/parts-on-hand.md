@@ -1,5 +1,21 @@
 # V1-PROOF parts and reuse inventory
 
+**2026-12-19 parts update:** the user reports that all the BOM parts are on hand. A Pololu order of December 8, delivered by UPS on December 12, supplied these parts for $118.48:
+
+| Item | Quantity | Unit price |
+| --- | ---: | ---: |
+| [Pololu 4752 gearmotor](https://www.pololu.com/product/4752), 30:1, 12 V, encoder | 1 | $60.95 |
+| [Pololu 1435 wheel](https://www.pololu.com/product/1435), 90 × 10 mm, black, pair | 1 pair | $9.49 |
+| [Pololu 1083 universal hub](https://www.pololu.com/product/1083), 6 mm shaft, 2-pack | 1 pack | $12.95 |
+| [Pololu 2595 level shifter](https://www.pololu.com/product/2595), 4 channels, bidirectional | 2 | $3.49 |
+| [Pololu 2604 stranded wire](https://www.pololu.com/product/2604), 30 AWG, yellow, 100 ft | 1 | $9.95 |
+
+Two Pololu 4752 gearmotors are now received. The labels, the condition and the tests are not recorded.
+
+The wheels are not the planned Pololu 3278 wheels of 100 × 24 mm. The 1435 wheel is 90 mm in diameter and 10 mm wide. It attaches to the 1083 hub with screws. The model, the simulation, the sizing screen and the R05 CAD still use a wheel of 100 × 25 mm. Measure the wheel, the hub and the mounted offset, then update the geometry or return to the planned wheel. The wheel still hangs on the gearbox shaft.
+
+The order has no DRV8874 driver. No receipt for a second driver, a battery, the kill-chain parts or the JST XH kit is recorded. Record each item, with its source, when the user identifies it. Recorded spend is now **$314.42**, with **$585.58** remaining in the $900 plan.
+
 **2026-10-15 servo arrival:** the user reports that **two ST3215 servos are received**. The labels, the 12 V variant check, the condition and the bus IDs are not recorded. The half-duplex TTL interface is not selected. Start the servo stages of the [single-leg bench plan](one-leg-bench.md) after the [electronics bench](electronics-bench-guide.md) stages. Recorded spend stays $173.70.
 
 **2026-10-16 parts to order:** the user still needs to order the second drive channel, the wheels and possibly a battery. V1-PROOF has no powered hips, so the servo bus interface and the hip drive parts are not necessary for V1-PROOF. Pololu prices checked on 2026-10-16, goods only:
@@ -50,7 +66,7 @@ Purchased parts count as new cash spend. We infer no reuse credit.
 | Pi 5 / existing laptop | Historical Pi mention; availability unconfirmed | Off-robot logging; no onboard Pi required | $0 |
 | Pico 2 with yellow pre-soldered headers | 1 received per user and screenshot 2026-10-03; untested; individual price unshown within $30.58 controller/IMU order | USB/LED bring-up, then C/C++ controller qualification | $0 |
 | SparkFun LSM6DSO Qwiic IMU | 1 received per user 2026-10-03; untested; individual price unshown within the $30.58 controller/IMU order | Main SPI and data-ready sensing; replaces the earlier LSM6DSOX choice after qualification | $0 |
-| Pololu 4752 encoder gearmotors | 1 received per user 2026-10-02, untested; $60.95 goods, part of the $88.34 paid Pololu order; second motor still required | Dry-fit the received motor, then qualify one restrained wheel channel | $0 |
+| Pololu 4752 encoder gearmotors | 2 received, untested. The first by 2026-10-02, part of the $88.34 Pololu order. The second delivered 2026-12-12, part of the $118.48 Pololu order. $60.95 goods each | Dry-fit the received motor, then qualify one restrained wheel channel | $0 |
 | ST3215 12 V servos | 2 received per user 2026-10-15; untested; labels unchecked; $42.38 goods + $12.40 shipping = $54.78; 12 V variant confirmed by user at order | Next version: powered hips. V1-PROOF does not use them (2026-10-16) | $0 |
 | Pololu 4035 DRV8874 drivers | Received per user 2026-10-02, untested; total delivered count pending; receipt covers 1 at $11.94 goods | H-bridge and current limiting for each wheel motor; confirm coverage of both channels | $0 |
 | 3D-printed mechanical parts | R05 plates 1–3 printed, frame assembled per user 2026-10-16, hip holes agree per user; plate 4 in print, plate 5 next. R01, R03 and R04 parts superseded | R05 body with legs locked at 30° | $0 |
@@ -60,12 +76,12 @@ Purchased parts count as new cash spend. We infer no reuse credit.
 | Panasonic MSMD042G1A industrial servo | 1 on hand per the user 2026-10-01; two photo views; untested, drive/harness/supply unknown | Bench/future mechanism candidate; 200 V-class drive and mass conflict with current proof | $0 |
 | Stepper motors; one labeled Astrosyn 610-024 | 2 on hand per the user 2026-10-01; only one label verified; ratings and condition unknown | Positioning/fixture candidates after identification; no current axis assigned | $0 |
 | Battery and balance charger | Cell count, condition and models unknown | Compatible 3S-class system or deliberate requalification | $0 |
-| Wheels, hubs and fasteners | None on hand; 2 × Pololu 3278 wheels and 2 × Pololu 2674 adapters to order | 100 mm wheel package on the gearmotor shafts | $0 |
+| Wheels, hubs and fasteners | 1 pair of Pololu 1435 wheels, 90 × 10 mm, and 1 pack of 2 Pololu 1083 hubs for the 6 mm shaft, delivered 2026-12-12. Fasteners not inventoried | Wheels on the gearmotor shafts. The geometry still uses 100 × 25 mm wheels | $0 |
 | Aluminum, plywood, tube, wire, connectors | Shop stock not inventoried | Frame, fixture and harness | $0 |
 
 For each confirmed item, record the date, exact variant, quantity, condition, electrical limits and measured mass/envelope. Also record if the item is available for Hux. A vendor CAD file is not owned hardware. The presence of a board does not establish spare pins or compatible logic levels. A receiver needs a usable transmitter/link.
 
-The [budget](bom.md) separates the **$195.94 recorded spend** from the **$900 planning ceiling**. Refer to the [order ledger](purchases.md) for the two itemized paid orders and the three orders with an unshown charge breakdown. New ordered components count one time as project spend. They are not zero-cost reuse. The remaining $704.06 includes unpurchased parts and reserves. The unknown breakdowns prevent exact remaining allocations for parts and for freight/tax.
+The [budget](bom.md) separates the **$314.42 recorded spend** from the **$900 planning ceiling**. Refer to the [order ledger](purchases.md) for the three itemized paid orders and the three orders with an unshown charge breakdown. New ordered components count one time as project spend. They are not zero-cost reuse. The remaining $585.58 includes unpurchased parts and reserves. The unknown breakdowns prevent exact remaining allocations for parts and for freight/tax.
 
 Give credit for equipment on hand only when it displaces a purchase. Do not count the same item two times, and do not spend the savings on new features. Keep the reserve. [Shop capabilities](capabilities.md) describes tools, not component stock.
 
