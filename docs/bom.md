@@ -2,7 +2,7 @@
 
 **$900 planned ceiling. The ceiling includes shipping, tax and the repair contingency.** The hard limit is strictly under $1,000. The recorded orders below are committed V1-PROOF spend. The previous stair budget is [parked](archive/stair-v1/bom.md).
 
-**Recorded spend: $195.94. Remaining against the planning ceiling: $704.06.** The remaining money includes all unfinished purchases and the reserves. It is not a quote for completion.
+**Recorded spend: $314.42. Remaining against the planning ceiling: $585.58.** The remaining money includes all unfinished purchases and the reserves. It is not a quote for completion.
 
 ## Ordered parts and delivery
 
@@ -15,14 +15,20 @@
 | Amazon SparkFun LSM6DSO Qwiic IMU | 1 | Not recorded | Not recorded | Received; untested |
 | Vendor not recorded DC step-down converters, 5-pack | 5 | Not recorded | Not recorded | Paid; delivery unconfirmed |
 | Waveshare Servo bus driver board | 1 | Not recorded | Not recorded | Paid; delivery unconfirmed |
+| Pololu 4752 · 30:1 12 V encoder gearmotor | 1 | $60.95 | $60.95 | Received; untested |
+| Pololu 1435 · Pololu wheel 90 × 10 mm, black, pair | 1 | $9.49 | $9.49 | Received; untested |
+| Pololu 1083 · universal aluminum mounting hub, 6 mm shaft, 2-pack | 1 | $12.95 | $12.95 | Received; untested |
+| Pololu 2595 · 4-channel bidirectional logic level shifter | 2 | $3.49 | $6.98 | Received; untested |
+| Pololu 2604 · 30 AWG stranded wire, yellow, 100 ft | 1 | $9.95 | $9.95 | Received; untested |
 
 - **Pololu:** The user report recorded 2 October says that the gearmotor and the DRV8874 drivers are received. The exact delivery date, the total driver count, the labels and the inspection remain unrecorded. This paid receipt covers one gearmotor and one driver. The order shipped 28 September via UPS Ground.
 - **Waveshare:** Paid. The user reports that the two servos are received on 15 October, with labels unchecked. They stay in stock for the next version, because V1-PROOF has no powered hips. This receipt does not charge tax separately.
 - **Amazon:** The supplied screenshot shows the order placed 2 October with a $30.58 total. The user confirmation recorded 3 October says that both the Pico 2 and the LSM6DSO IMU are received, untested. This confirmation supersedes the screenshot arrival estimate. The item prices, shipping, tax and payment date are not shown.
 - **Vendor not recorded:** The user reports $8.47 for a 5-pack of DC step-down converters, recorded 16 October. The vendor, the model, the output rating, the charge breakdown and the delivery status are not recorded.
 - **Waveshare:** The user reports $13.77 for a Waveshare servo board, recorded 16 October. It is the half-duplex interface for the ST3215 servos, which are for the next version. The model, the charge breakdown and the delivery status are not recorded.
+- **Pololu:** Ordered 8 December. The order e-mail lists the items and the $118.48 total. UPS delivered the package on 12 December. On 19 December the user reports that all the BOM parts are on hand. The labels, the inspection and the tests are not recorded. The wheels are 90 × 10 mm, not the 100 × 24 mm wheels of the model.
 
-**Recorded wheel orders cover 1 of 2 motors and 1 of 2 drivers. Not covered by recorded orders: 1 motor and 1 driver.** The first restrained bench channel is ordered. The second wheel channel is still required. Confirm the total received driver count before you buy another driver.
+**Recorded wheel orders cover 2 of 2 motors and 1 of 2 drivers. Not covered by recorded orders: 0 motors and 1 driver.** Recorded quantities do not yet establish a complete wheel motor/driver pair. The user reports 2 drivers on hand, so do not buy another driver. The receipts do not cover the second driver.
 
 Recorded leg orders cover 2 of 2 ST3215 servos, with 0 still needed. The servos are received and stay in stock for the next version, because V1-PROOF has no powered hips. Check that the labels say 12 V. [Motor connections and controls](v1-proof-hardware.md).
 
@@ -35,7 +41,8 @@ Recorded leg orders cover 2 of 2 ST3215 servos, with 0 still needed. The servos 
 | Amazon / 2026-10-02 (ordered) | Not recorded | Not recorded | Not recorded | **$30.58** |
 | Vendor not recorded / Not recorded | Not recorded | Not recorded | Not recorded | **$8.47** |
 | Waveshare / Not recorded | Not recorded | Not recorded | Not recorded | **$13.77** |
-| **Recorded spend** | **Not recorded** | **Not recorded** | **Not recorded** | **$195.94** |
+| Pololu / 2026-12-08 (ordered) | $100.32 | $11.45 | $6.71 | **$118.48** |
+| **Recorded spend** | **Not recorded** | **Not recorded** | **Not recorded** | **$314.42** |
 
 Recorded order totals count each purchase one time. The reference prices below are historical. A payment-service confirmation confirms its vendor order, and we do not count it again. An order-placement date does not establish the payment date. Missing amounts stay unrecorded, never zero. An order total without itemized charges can establish the overall spend while the separate goods and shipping/tax balances remain unknown.
 
@@ -48,25 +55,23 @@ Refer to the [purchase evidence](purchases.md) and the [inventory](parts-on-hand
 | Parts and fixture allowance | Not recorded |
 | Shipping, tax and import-charge allowance | Not recorded |
 | Repair and overrun reserve retained | $202.62 |
-| **Remaining against the planning ceiling** | **$704.06** |
+| **Remaining against the planning ceiling** | **$585.58** |
 
-On 2026-10-16, the hip drive allowance left the plan, and the servo row became the paid servo cost. The $77.62 difference moved to the repair and overrun reserve, so the planning ceiling stays $900. Refer to the inventory for the receipt status. The encoder level conversion, current-limit passives, wheels/hubs, protected power and wire harness still need confirmation. Bench-supply ratings remain unconfirmed. Historical carts and unassigned V0-GENESIS parts are not recorded V1-PROOF spend.
+On 2026-10-16, the hip drive allowance left the plan, and the servo row became the paid servo cost. The $77.62 difference moved to the repair and overrun reserve, so the planning ceiling stays $900. The wheels, the hubs and the level shifters are received. The current-limit passives, the protected power and the rest of the wire harness still need confirmation. Bench-supply ratings remain unconfirmed. Historical carts and unassigned V0-GENESIS parts are not recorded V1-PROOF spend.
 
 ## Remaining shopping list
 
-The Pico 2, the LSM6DSO IMU and two ST3215 servos are received and paid. The servos and the Waveshare servo board stay in stock for the next version. V1-PROOF still needs a second gearmotor, a second driver, two wheels with adapters and possibly a battery. Confirm the stock of the support parts before you buy replacements.
+Both Pololu 4752 wheel gearmotors, two DRV8874 drivers, the Pico 2, the LSM6DSO IMU and two ST3215 servos are on hand. The 8 December order added 90 × 10 mm wheels and 6 mm hubs, which are smaller than the wheels in the model. The servos and the Waveshare servo board stay in stock for the next version. The user reports on 19 December that all BOM parts are on hand. Confirm the battery and the harness parts.
 
 | Part / assembly | What remains | Next step |
 | --- | --- | --- |
-| Pololu 4752 encoder wheel motor | 1 more motor. The complete drive requires two wheel gearmotors of the same model. Buy one more: $60.95 goods, checked 2026-10-16. | Still to buy |
-| DRV8874 wheel driver and current-limit passives | Confirm coverage for 2 wheel channels. R05 needs two drivers. The receipt covers one. Buy one more Pololu 4035: $11.94 goods, checked 2026-10-16. | Still to buy |
-| Rubber wheels, hubs and supported axle hardware | 2 wheel assemblies. Two Pololu 3278 wheels, 100 × 24 mm, $8.86 each, and two Pololu 2674 adapters for the 6 mm shaft, $7.75 each. Goods only, checked 2026-10-16. | Still to buy |
+| DRV8874 current-limit passives | Current-limit passives for 2 wheel channels. The user reports two DRV8874 drivers on hand on 19 December. Confirm the current-limit resistors and the other passives for both channels before you buy more. | Check stock first |
 | Leg reductions, shafts, pivots, bearings, stops and lock pins | Hardware for both legs. Next version only. V1-PROOF locks the legs at 30° with the printed lock links. | Future · unscoped |
 | Manual input / deadman link | 1 usable control link. Confirm a laptop/gamepad or a compatible receiver/transmitter before you buy replacements. | Check stock first |
 | Compatible 3S battery | 1 pack. Buy only if no compatible pack is on hand. Approximately 2.2 Ah, maximum 106 × 35 × 25 mm for the R05 tray. The model, cell count and condition of any current pack are unconfirmed. | Check stock first |
 | Compatible balance charger, supply and charge lead | 1 charging setup. Confirm that the current charger and leads match the selected pack before you buy. | Check stock first |
 | Regulators and protected power distribution | 9 V servo and 5 V logic rails, plus fuse, kill and return-energy protection. A 5-pack of DC step-down converters is bought, $8.47 per the user. Confirm their output and current rating against the 5 V logic rail. The fuse, the kill chain and the regeneration protection are not confirmed. | Check stock first |
-| Wiring, JST XH connector kit, crimp tool and strain relief | Harness for both wheel channels: 28 XH housings, 28 XH headers and 81 contacts, per the harness register. One [460-piece JST-XH kit, 2 to 6 positions, $9.99 on Amazon](https://www.amazon.com/IZOKEE-460pcs-Connector-Housing-Terminal/dp/B0791DJMW9) covers the counts, checked 2026-10-17. Add an open-barrel ratcheting crimp tool, about $26, or a pre-crimped XH lead set, about $17. Two XT30 pairs for the pack and the rail. The encoder dividers sit on the proposed leg junction board. | Still to buy |
+| Wiring, JST XH connector kit, crimp tool and strain relief | Harness for both wheel channels: 28 XH housings, 28 XH headers and 81 contacts, per the harness register. One [460-piece JST-XH kit, 2 to 6 positions, $9.99 on Amazon](https://www.amazon.com/IZOKEE-460pcs-Connector-Housing-Terminal/dp/B0791DJMW9) covers the counts, checked 2026-10-17. Add an open-barrel ratcheting crimp tool, about $26, or a pre-crimped XH lead set, about $17. Two XT30 pairs for the pack and the rail. The encoder dividers sit on the proposed leg junction board. The 8 December order added 100 ft of 30 AWG wire and two 4-channel level shifters. | Still to buy |
 | Frame/bracket stock and mechanical fasteners | Remaining structure and assembly hardware. The R05 frame is printed and assembled, per the user. Confirm the M4 and M3 bolts, nuts and washers in the hardware table of the R05 assembly guide. | Check stock first |
 | Catch frame, rest skids and padding | 1 test fixture / catch setup. Confirm usable shop materials and build the fixture before free-standing trials. | Check stock first |
 

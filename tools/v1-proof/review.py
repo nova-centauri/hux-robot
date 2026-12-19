@@ -31,7 +31,10 @@ def purchase_quantities(version):
         if type(planned) is not int or planned < 0:
             planned = None
         missing = None if planned is None or ordered is None else max(0, planned - ordered)
-        counts[part_id] = {"planned": planned, "ordered": ordered, "missing": missing}
+        received = part.get("receivedQuantity")
+        if type(received) is not int or received < 0:
+            received = None
+        counts[part_id] = {"planned": planned, "ordered": ordered, "missing": missing, "received": received}
     return counts
 
 
@@ -50,7 +53,11 @@ def quantity_summary(counts):
         wheel = "Recorded quantities do not yet establish a complete wheel motor/driver pair."
     legs = (f"Recorded leg orders cover {show(servo['ordered'])} of {show(servo['planned'])} ST3215 servos, "
             f"with {show(servo['missing'])} still needed.")
-    return [f"**{coverage}** {wheel} Confirm the total received driver count before you buy another driver.", "", legs]
+    if driver["received"] is not None and driver["planned"] is not None and driver["received"] >= driver["planned"]:
+        stock = f"The user reports {driver['received']} drivers on hand, so do not buy another driver. The receipts do not cover the second driver."
+    else:
+        stock = "Confirm the total received driver count before you buy another driver."
+    return [f"**{coverage}** {wheel} {stock}", "", legs]
 
 
 def purchase_report(c, plan):
@@ -140,7 +147,7 @@ def purchase_lines(c, plan):
               f"| Shipping, tax and import-charge allowance | {money(remaining['shippingTax'])} |",
               f"| Repair and overrun reserve retained | {money(c['budget']['repair_contingency_usd'])} |",
               f"| **Remaining against the planning ceiling** | **{money(remaining['total'])}** |", "",
-              "On 2026-10-16, the hip drive allowance left the plan, and the servo row became the paid servo cost. The $77.62 difference moved to the repair and overrun reserve, so the planning ceiling stays $900. Refer to the inventory for the receipt status. The encoder level conversion, current-limit passives, wheels/hubs, protected power and wire harness still need confirmation. Bench-supply ratings remain unconfirmed. Historical carts and unassigned V0-GENESIS parts are not recorded V1-PROOF spend.", ""]
+              "On 2026-10-16, the hip drive allowance left the plan, and the servo row became the paid servo cost. The $77.62 difference moved to the repair and overrun reserve, so the planning ceiling stays $900. The wheels, the hubs and the level shifters are received. The current-limit passives, the protected power and the rest of the wire harness still need confirmation. Bench-supply ratings remain unconfirmed. Historical carts and unassigned V0-GENESIS parts are not recorded V1-PROOF spend.", ""]
     version = next(version for version in plan["versions"] if version["id"] == "V1-PROOF")
     if version.get("shoppingList"):
         lines += ["## Remaining shopping list", "", version["shoppingSummary"], "",

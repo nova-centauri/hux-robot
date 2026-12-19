@@ -24,16 +24,17 @@ class ProofChecks(unittest.TestCase):
     def test_receipts_reconcile_to_paid_spend_and_remaining_allocations(self):
         plan = json.loads(r.PLAN.read_text())
         purchases = r.purchase_report(self.c, plan)
-        self.assertEqual(purchases["totals"]["paidTotal"], Decimal("195.94"))
+        self.assertEqual(purchases["totals"]["paidTotal"], Decimal("314.42"))
         self.assertIsNone(purchases["totals"]["merchandiseCost"])
         self.assertIsNone(purchases["remaining"]["parts"])
         self.assertIsNone(purchases["remaining"]["shippingTax"])
-        self.assertEqual(purchases["remaining"]["total"], Decimal("704.06"))
+        self.assertEqual(purchases["remaining"]["total"], Decimal("585.58"))
         ordered = {item["partId"]: item["quantity"] for order in purchases["orders"] for item in order["items"]}
-        self.assertEqual(ordered, {"pololu-4752": 1, "pololu-4035": 1, "st3215": 2, "pico2": 1, "lsm6dso": 1, "dc-step-down": 5, "control-interface": 1})
+        self.assertEqual(ordered, {"pololu-4752": 1, "pololu-4035": 1, "st3215": 2, "pico2": 1, "lsm6dso": 1, "dc-step-down": 5, "control-interface": 1,
+                                   "pololu-1435": 1, "pololu-1083": 1, "pololu-2595": 2, "pololu-2604": 1})
         budget = r.outputs(self.c, plan)[r.ROOT / "docs/bom.md"]
-        self.assertIn("**$195.94**", budget)
-        self.assertIn("**$704.06**", budget)
+        self.assertIn("**$314.42**", budget)
+        self.assertIn("**$585.58**", budget)
         self.assertIn("**$900.00**", budget)
         self.assertIn("Amazon / 2026-10-02 (ordered)", budget)
         self.assertIn("SparkFun LSM6DSO Qwiic IMU | 1 | Not recorded | Not recorded | Received; untested", budget)
@@ -66,24 +67,29 @@ class ProofChecks(unittest.TestCase):
         self.assertEqual(r.money(0), "$0.00")
         budget = r.outputs(self.c, plan)[r.ROOT / "docs/bom.md"]
         self.assertIn("Recorded spend: Not recorded", budget)
-        self.assertNotIn("$704.06", budget)
+        self.assertNotIn("$585.58", budget)
 
-    def test_second_wheel_order_updates_coverage_without_stale_first_channel_claims(self):
+    def test_second_driver_order_updates_coverage_without_stale_first_channel_claims(self):
         plan = json.loads(r.PLAN.read_text())
         version = next(v for v in plan["versions"] if v["id"] == "V1-PROOF")
-        first = r.purchase_report(self.c, plan)["quantities"]
-        self.assertEqual(first["pololu-4752"]["missing"], 1)
-        self.assertEqual(first["pololu-4035"]["missing"], 1)
-        self.assertEqual(first["st3215"]["missing"], 0)
-        self.assertEqual(next(item for item in r.remaining_shopping_list(version) if item.get("partId") == "pololu-4752")["need"], "1 more motor")
-        # A later receipt is enough; purchase-card snapshots may not yet be updated.
-        second = json.loads(json.dumps(version["orders"][0]))
-        second["id"] = "second-wheel-channel"
-        version["orders"].append(second)
-        result = r.purchase_report(self.c, plan)
-        self.assertEqual(result["quantities"]["pololu-4752"]["ordered"], 2)
-        self.assertEqual(result["quantities"]["pololu-4035"]["missing"], 0)
+        current = r.purchase_report(self.c, plan)["quantities"]
+        self.assertEqual(current["pololu-4752"]["ordered"], 2)
+        self.assertEqual(current["pololu-4752"]["missing"], 0)
+        self.assertEqual(current["pololu-4035"]["missing"], 1)
+        self.assertEqual(current["st3215"]["missing"], 0)
         self.assertFalse(any(item.get("partId") == "pololu-4752" for item in r.remaining_shopping_list(version)))
+        budget = r.outputs(self.c, plan)[r.ROOT / "docs/bom.md"]
+        self.assertIn("Not covered by recorded orders: 0 motors and 1 driver", budget)
+        self.assertNotIn("The full wheel motor/driver pair is ordered", budget)
+        # A later receipt is enough; purchase-card snapshots may not yet be updated.
+        driver = json.loads(json.dumps(version["orders"][0]))
+        driver["id"] = "second-wheel-driver"
+        driver["items"] = [item for item in driver["items"] if item["partId"] == "pololu-4035"]
+        driver.update({"merchandiseCost": 11.94, "shippingCost": None, "taxCost": None, "paidTotal": None})
+        version["orders"].append(driver)
+        result = r.purchase_report(self.c, plan)
+        self.assertEqual(result["quantities"]["pololu-4035"]["ordered"], 2)
+        self.assertEqual(result["quantities"]["pololu-4035"]["missing"], 0)
         budget = r.outputs(self.c, plan)[r.ROOT / "docs/bom.md"]
         self.assertIn("The full wheel motor/driver pair is ordered", budget)
         self.assertIn("Not covered by recorded orders: 0 motors and 0 drivers", budget)

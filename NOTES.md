@@ -1,4 +1,4 @@
-# Working notes — V1-PROOF, updated 2026-10-17
+# Working notes — V1-PROOF, updated 2026-12-19
 
 The active objective is a useful, inexpensive proof robot. **Under $1,000. Reuse first. 2.5 kg target. Four actuators. Indoor mobility with bounded disturbance tests.** The previous stair work is [parked](docs/archive/stair-v1/README.md).
 
@@ -14,6 +14,12 @@ The active objective is a useful, inexpensive proof robot. **Under $1,000. Reuse
 - [x] Drivable [3D sandbox](tools/living-drawings/proof-sandbox.html) on the simulator of the study and the protocol fixtures, with size references. Leg-height motion there is a preview only.
 
 ## Next physical work
+
+**2026-12-19 parts record:** the user reports that all the BOM parts are on hand, and asks for the record. A Pololu order of December 8, delivered by UPS on December 12, totals $118.48. It supplied the second 4752 gearmotor, a pair of Pololu 1435 wheels of 90 × 10 mm and two Pololu 1083 hubs. It also had two level shifters and 30 AWG wire. The [order ledger](docs/purchases.md), the [inventory](docs/parts-on-hand.md), the plan data and the [budget](docs/bom.md) now include it. Recorded spend is $314.42, with $585.58 remaining in the $900 plan.
+
+The received wheels are smaller and narrower than the 100 × 25 mm wheel of the model, the simulation and the R05 CAD. This change does not update that geometry. Measure the mounted wheel first.
+
+The order has no DRV8874 driver. The user then reports two drivers on hand. No receipt for the second driver, a battery or the kill-chain parts is recorded. No bench test T1 to T9 result is recorded. Bench firmware 0.1.1 is still on its own branch.
 
 **2026-10-17 harness assembly review:** the user requested clear instructions for a novice. The [harness guide](cad/wiring/v1-proof-harness.html) now groups parts, wire colors, connector positions and checks by cable. The Electrical page links to the guide before the system drawings. H6 is the simple two-wire example.
 

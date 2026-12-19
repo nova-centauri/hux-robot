@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-17",
+  "updatedAt": "2026-12-19",
   "currentVersion": "v1-proof",
   "description": "Source-backed HUX work-in-progress plan. Proposed and simulated work is separate from measured physical evidence. Null order quantities and costs mean unknown, not zero.",
   "statusLabels": {
@@ -77,9 +77,9 @@
         },
         {
           "id": "order-drive",
-          "title": "Order the second wheel channel, the wheels and the battery",
-          "detail": "Order one Pololu 4752 gearmotor ($60.95), one Pololu 4035 driver ($11.94), two Pololu 3278 wheels ($8.86 each) and two Pololu 2674 adapters ($7.75 each). Prices are goods only, checked on 2026-10-16. Buy a 3S pack of approximately 2.2 Ah, maximum 106 × 35 × 25 mm, only if no compatible pack and charger are on hand. Record each paid order in docs/purchases.md.",
-          "status": "to-buy",
+          "title": "Identify the battery",
+          "detail": "The second Pololu 4752 gearmotor, the 90 × 10 mm wheels and the 6 mm hubs are received. The user reports two DRV8874 drivers on hand. The user reports that all BOM parts are on hand. Record the battery model, the cell count and its source. Record each paid order in docs/purchases.md.",
+          "status": "ready",
           "sourcePaths": [
             "docs/parts-on-hand.md",
             "docs/purchases.md",
@@ -110,7 +110,7 @@
         {
           "id": "record-orders",
           "title": "Identify the received parts and outstanding arrivals",
-          "detail": "Record the gearmotor/driver labels, the total received driver count, the dimensions and the condition. The receipt covers one Pololu 4752 gearmotor and one DRV8874 driver (Pololu 4035), but R05 needs two of each. The Pico 2 and the LSM6DSO IMU are received. The two ST3215 servos are received and stay in stock for the next version.",
+          "detail": "Record the gearmotor/driver labels, the dimensions and the condition. Two Pololu 4752 gearmotors are received. The user reports two DRV8874 drivers (Pololu 4035) on hand, but the receipts cover one. The Pico 2 and the LSM6DSO IMU are received. The two ST3215 servos are received and stay in stock for the next version.",
           "status": "ready",
           "sourcePaths": [
             "docs/purchases.md",
@@ -147,18 +147,29 @@
             "docs/checklists/2026-10-15-r05-fit-record.md",
             "docs/wiring-atlas.md"
           ]
+        },
+        {
+          "id": "wheel-geometry",
+          "title": "Requalify the geometry for the 90 × 10 mm wheels",
+          "detail": "The received wheels are Pololu 1435, 90 × 10 mm, on Pololu 1083 hubs. The model, the simulation, the sizing screen and the R05 CAD use 100 × 25 mm wheels. Measure the wheel, the hub and the mounted offset. Then update model.json and the CAD, or return to the 100 mm wheel. The wheel still hangs on the gearbox shaft.",
+          "status": "ready",
+          "sourcePaths": [
+            "docs/parts-on-hand.md",
+            "tools/v1-proof/model.json",
+            "docs/v1-proof.md"
+          ]
         }
       ],
       "metrics": [
         {
           "label": "Planned all-in budget",
           "value": "$900",
-          "note": "Includes $100 shipping/tax and a $202.62 repair/overrun reserve. Recorded spend is $195.94. The remainder to this ceiling is $704.06, which covers future purchases and reserves. Three order charge breakdowns are unknown."
+          "note": "Includes $100 shipping/tax and a $202.62 repair/overrun reserve. Recorded spend is $314.42. The remainder to this ceiling is $585.58, which covers future purchases and reserves. Three order charge breakdowns are unknown."
         },
         {
           "label": "Recorded spend",
-          "value": "$195.94",
-          "note": "Pololu $88.34 + Waveshare servos $54.78 + Amazon controller/IMU order $30.58 + DC step-down 5-pack $8.47 + Waveshare servo board $13.77. The last three totals have no itemized charges."
+          "value": "$314.42",
+          "note": "Pololu $88.34 + Waveshare servos $54.78 + Amazon $30.58 + step-down 5-pack $8.47 + servo board $13.77 + Pololu $118.48. The Amazon, step-down and servo board totals have no itemized charges."
         },
         {
           "label": "Hard spend limit",
@@ -192,17 +203,17 @@
           "name": "Pololu 4752 encoder gearmotors",
           "status": "received",
           "plannedQuantity": 2,
-          "orderedQuantity": 1,
-          "actualCost": 60.95,
+          "orderedQuantity": 2,
+          "actualCost": 121.9,
           "currency": "USD",
-          "confirmedOn": "2026-10-02",
-          "note": "The user report recorded 2 October says that one 30:1 wheel gearmotor is received. Identify the label and measure the actual mount/shaft envelope before the fit tests. Untested. The planned robot quantity is two, so a second gearmotor remains to buy. The recorded goods spend excludes shipping/tax.",
+          "confirmedOn": "2026-12-12",
+          "note": "Two 30:1 wheel gearmotors are received. The first arrived by 2 October. UPS delivered the second on 12 December. Both are untested, and the labels are not recorded. Identify both labels and compare the two units before the balance tests. The recorded goods spend excludes shipping/tax.",
           "sourcePaths": [
             "docs/purchases.md",
             "docs/parts-on-hand.md",
             "docs/bom.md"
           ],
-          "receivedQuantity": 1
+          "receivedQuantity": 2
         },
         {
           "id": "st3215",
@@ -228,14 +239,14 @@
           "orderedQuantity": 1,
           "actualCost": 11.94,
           "currency": "USD",
-          "confirmedOn": "2026-10-02",
-          "note": "The user report recorded 2 October says that DRV8874 drivers are received. The total delivered count remains to confirm. The paid receipt covers one Pololu 4035 at $11.94 goods. Reconcile the inventory and any additional order before you buy another driver. The current-limit/harness parts and the electrical qualification remain open.",
+          "confirmedOn": "2026-12-19",
+          "note": "On 19 December the user reports two DRV8874 drivers on hand. The paid receipt covers one Pololu 4035 at $11.94 goods. The source and cost of the second driver are not recorded. Both are untested. The current-limit passives and the electrical qualification remain open.",
           "sourcePaths": [
             "docs/purchases.md",
             "docs/parts-on-hand.md",
             "docs/bom.md"
           ],
-          "receivedQuantity": null
+          "receivedQuantity": 2
         },
         {
           "id": "pico2",
@@ -362,7 +373,7 @@
           "actualCost": null,
           "currency": "USD",
           "confirmedOn": null,
-          "note": "No parts are reserved, and the shop stock is not yet inventoried. The selected geometry does not establish owned components.",
+          "note": "UPS delivered one pair of Pololu 1435 wheels, 90 × 10 mm, and two Pololu 1083 hubs on 12 December. These wheels are smaller and narrower than the 100 × 25 mm wheels in the model, the simulation and the CAD. Bearings, belts, frame stock and the remaining harness parts are not inventoried.",
           "sourcePaths": [
             "docs/parts-on-hand.md"
           ]
@@ -699,6 +710,16 @@
         }
       ],
       "updates": [
+        {
+          "date": "2026-12-19",
+          "title": "Second wheel motor and 90 mm wheels received",
+          "summary": "A Pololu order of 8 December supplied the second 4752 gearmotor, 90 × 10 mm wheels and 6 mm hubs for $118.48. It also had two level shifters and 30 AWG wire, and UPS delivered it on 12 December. Recorded spend is now $314.42, with $585.58 remaining in the $900 plan. The wheels are smaller than the 100 mm wheels in the model and the CAD. The user reports that all BOM parts are on hand, with two DRV8874 drivers. The receipt for the second driver is not recorded.",
+          "sourcePaths": [
+            "docs/purchases.md",
+            "docs/parts-on-hand.md",
+            "docs/bom.md"
+          ]
+        },
         {
           "date": "2026-10-17",
           "title": "Harness guide: one cable at a time",
@@ -1174,6 +1195,55 @@
           "sourcePaths": [
             "docs/purchases.md"
           ]
+        },
+        {
+          "id": "pololu-2026-12-08",
+          "vendor": "Pololu",
+          "paidOn": null,
+          "orderedOn": "2026-12-08",
+          "status": "received",
+          "currency": "USD",
+          "items": [
+            {
+              "partId": "pololu-4752",
+              "name": "4752 · 30:1 12 V encoder gearmotor",
+              "quantity": 1,
+              "unitCost": 60.95
+            },
+            {
+              "partId": "pololu-1435",
+              "name": "1435 · Pololu wheel 90 × 10 mm, black, pair",
+              "quantity": 1,
+              "unitCost": 9.49
+            },
+            {
+              "partId": "pololu-1083",
+              "name": "1083 · universal aluminum mounting hub, 6 mm shaft, 2-pack",
+              "quantity": 1,
+              "unitCost": 12.95
+            },
+            {
+              "partId": "pololu-2595",
+              "name": "2595 · 4-channel bidirectional logic level shifter",
+              "quantity": 2,
+              "unitCost": 3.49
+            },
+            {
+              "partId": "pololu-2604",
+              "name": "2604 · 30 AWG stranded wire, yellow, 100 ft",
+              "quantity": 1,
+              "unitCost": 9.95
+            }
+          ],
+          "merchandiseCost": 100.32,
+          "shippingCost": 11.45,
+          "taxCost": 6.71,
+          "paidTotal": 118.48,
+          "deliveryNote": "Ordered 8 December. The order e-mail lists the items and the $118.48 total. UPS delivered the package on 12 December. On 19 December the user reports that all the BOM parts are on hand. The labels, the inspection and the tests are not recorded. The wheels are 90 × 10 mm, not the 100 × 24 mm wheels of the model.",
+          "sourcePaths": [
+            "docs/purchases.md",
+            "docs/parts-on-hand.md"
+          ]
         }
       ],
       "shoppingList": [
@@ -1192,25 +1262,13 @@
         },
         {
           "id": "wheel-driver",
-          "name": "DRV8874 wheel driver and current-limit passives",
-          "status": "to-buy",
-          "need": "Confirm coverage for 2 wheel channels",
-          "note": "R05 needs two drivers. The receipt covers one. Buy one more Pololu 4035: $11.94 goods, checked 2026-10-16.",
+          "name": "DRV8874 current-limit passives",
+          "status": "check-stock",
+          "need": "Current-limit passives for 2 wheel channels",
+          "note": "The user reports two DRV8874 drivers on hand on 19 December. Confirm the current-limit resistors and the other passives for both channels before you buy more.",
           "sourcePaths": [
             "docs/parts-on-hand.md",
             "docs/v1-proof-hardware.md"
-          ]
-        },
-        {
-          "id": "wheels-hubs",
-          "name": "Rubber wheels, hubs and supported axle hardware",
-          "status": "to-buy",
-          "need": "2 wheel assemblies",
-          "note": "Two Pololu 3278 wheels, 100 × 24 mm, $8.86 each, and two Pololu 2674 adapters for the 6 mm shaft, $7.75 each. Goods only, checked 2026-10-16.",
-          "sourcePaths": [
-            "docs/parts-on-hand.md",
-            "docs/v1-proof-hardware.md",
-            "tools/living-drawings/wheel-mount.html"
           ]
         },
         {
@@ -1273,7 +1331,7 @@
           "name": "Wiring, JST XH connector kit, crimp tool and strain relief",
           "status": "to-buy",
           "need": "Harness for both wheel channels: 28 XH housings, 28 XH headers and 81 contacts, per the harness register",
-          "note": "One [460-piece JST-XH kit, 2 to 6 positions, $9.99 on Amazon](https://www.amazon.com/IZOKEE-460pcs-Connector-Housing-Terminal/dp/B0791DJMW9) covers the counts, checked 2026-10-17. Add an open-barrel ratcheting crimp tool, about $26, or a pre-crimped XH lead set, about $17. Two XT30 pairs for the pack and the rail. The encoder dividers sit on the proposed leg junction board.",
+          "note": "One [460-piece JST-XH kit, 2 to 6 positions, $9.99 on Amazon](https://www.amazon.com/IZOKEE-460pcs-Connector-Housing-Terminal/dp/B0791DJMW9) covers the counts, checked 2026-10-17. Add an open-barrel ratcheting crimp tool, about $26, or a pre-crimped XH lead set, about $17. Two XT30 pairs for the pack and the rail. The encoder dividers sit on the proposed leg junction board. The 8 December order added 100 ft of 30 AWG wire and two 4-channel level shifters.",
           "sourcePaths": [
             "docs/wiring-atlas.md",
             "cad/wiring/v1-proof-harness.html"
@@ -1302,7 +1360,7 @@
           ]
         }
       ],
-      "shoppingSummary": "The Pico 2, the LSM6DSO IMU and two ST3215 servos are received and paid. The servos and the Waveshare servo board stay in stock for the next version. V1-PROOF still needs a second gearmotor, a second driver, two wheels with adapters and possibly a battery. Confirm the stock of the support parts before you buy replacements."
+      "shoppingSummary": "Both Pololu 4752 wheel gearmotors, two DRV8874 drivers, the Pico 2, the LSM6DSO IMU and two ST3215 servos are on hand. The 8 December order added 90 × 10 mm wheels and 6 mm hubs, which are smaller than the wheels in the model. The servos and the Waveshare servo board stay in stock for the next version. The user reports on 19 December that all BOM parts are on hand. Confirm the battery and the harness parts."
     },
     {
       "id": "V0-GENESIS",
