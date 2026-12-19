@@ -77,8 +77,8 @@
         },
         {
           "id": "order-drive",
-          "title": "Confirm the second driver and the battery",
-          "detail": "The 8 December Pololu order supplied the second Pololu 4752 gearmotor, 90 × 10 mm wheels and 6 mm hubs. It did not include a Pololu 4035 driver. The user reports that all BOM parts are on hand. Record the second driver and the battery when their source is known. Record each paid order in docs/purchases.md.",
+          "title": "Identify the battery",
+          "detail": "The second Pololu 4752 gearmotor, the 90 × 10 mm wheels and the 6 mm hubs are received. The user reports two DRV8874 drivers on hand. The user reports that all BOM parts are on hand. Record the battery model, the cell count and its source. Record each paid order in docs/purchases.md.",
           "status": "ready",
           "sourcePaths": [
             "docs/parts-on-hand.md",
@@ -110,7 +110,7 @@
         {
           "id": "record-orders",
           "title": "Identify the received parts and outstanding arrivals",
-          "detail": "Record the gearmotor/driver labels, the total received driver count, the dimensions and the condition. Two Pololu 4752 gearmotors are received. The receipts cover one DRV8874 driver (Pololu 4035), but R05 needs two. The Pico 2 and the LSM6DSO IMU are received. The two ST3215 servos are received and stay in stock for the next version.",
+          "detail": "Record the gearmotor/driver labels, the dimensions and the condition. Two Pololu 4752 gearmotors are received. The user reports two DRV8874 drivers (Pololu 4035) on hand, but the receipts cover one. The Pico 2 and the LSM6DSO IMU are received. The two ST3215 servos are received and stay in stock for the next version.",
           "status": "ready",
           "sourcePaths": [
             "docs/purchases.md",
@@ -239,14 +239,14 @@
           "orderedQuantity": 1,
           "actualCost": 11.94,
           "currency": "USD",
-          "confirmedOn": "2026-10-02",
-          "note": "The user report recorded 2 October says that DRV8874 drivers are received. The total delivered count remains to confirm. The paid receipt covers one Pololu 4035 at $11.94 goods. Reconcile the inventory and any additional order before you buy another driver. The current-limit/harness parts and the electrical qualification remain open.",
+          "confirmedOn": "2026-12-19",
+          "note": "On 19 December the user reports two DRV8874 drivers on hand. The paid receipt covers one Pololu 4035 at $11.94 goods. The source and cost of the second driver are not recorded. Both are untested. The current-limit passives and the electrical qualification remain open.",
           "sourcePaths": [
             "docs/purchases.md",
             "docs/parts-on-hand.md",
             "docs/bom.md"
           ],
-          "receivedQuantity": null
+          "receivedQuantity": 2
         },
         {
           "id": "pico2",
@@ -713,7 +713,7 @@
         {
           "date": "2026-12-19",
           "title": "Second wheel motor and 90 mm wheels received",
-          "summary": "A Pololu order of 8 December supplied the second 4752 gearmotor, 90 × 10 mm wheels and 6 mm hubs for $118.48. It also had two level shifters and 30 AWG wire, and UPS delivered it on 12 December. Recorded spend is now $314.42, with $585.58 remaining in the $900 plan. The wheels are smaller than the 100 mm wheels in the model and the CAD. The user reports that all BOM parts are on hand. No second driver receipt is recorded.",
+          "summary": "A Pololu order of 8 December supplied the second 4752 gearmotor, 90 × 10 mm wheels and 6 mm hubs for $118.48. It also had two level shifters and 30 AWG wire, and UPS delivered it on 12 December. Recorded spend is now $314.42, with $585.58 remaining in the $900 plan. The wheels are smaller than the 100 mm wheels in the model and the CAD. The user reports that all BOM parts are on hand, with two DRV8874 drivers. The receipt for the second driver is not recorded.",
           "sourcePaths": [
             "docs/purchases.md",
             "docs/parts-on-hand.md",
@@ -1262,10 +1262,10 @@
         },
         {
           "id": "wheel-driver",
-          "name": "DRV8874 wheel driver and current-limit passives",
+          "name": "DRV8874 current-limit passives",
           "status": "check-stock",
-          "need": "Confirm coverage for 2 wheel channels",
-          "note": "R05 needs two drivers. The recorded receipts cover one. The 8 December order has no driver. On 19 December the user reports that all BOM parts are on hand, but no second driver receipt is recorded. Confirm the driver count before you buy one more Pololu 4035: $11.94 goods, checked 2026-10-16.",
+          "need": "Current-limit passives for 2 wheel channels",
+          "note": "The user reports two DRV8874 drivers on hand on 19 December. Confirm the current-limit resistors and the other passives for both channels before you buy more.",
           "sourcePaths": [
             "docs/parts-on-hand.md",
             "docs/v1-proof-hardware.md"
@@ -1360,7 +1360,7 @@
           ]
         }
       ],
-      "shoppingSummary": "Both Pololu 4752 wheel gearmotors, the Pico 2, the LSM6DSO IMU and two ST3215 servos are received. The 8 December order added 90 × 10 mm wheels and 6 mm hubs, which are smaller than the wheels in the model. The servos and the Waveshare servo board stay in stock for the next version. Confirm the second driver, the battery and the harness parts. The user reports on 19 December that all BOM parts are on hand."
+      "shoppingSummary": "Both Pololu 4752 wheel gearmotors, two DRV8874 drivers, the Pico 2, the LSM6DSO IMU and two ST3215 servos are on hand. The 8 December order added 90 × 10 mm wheels and 6 mm hubs, which are smaller than the wheels in the model. The servos and the Waveshare servo board stay in stock for the next version. The user reports on 19 December that all BOM parts are on hand. Confirm the battery and the harness parts."
     },
     {
       "id": "V0-GENESIS",

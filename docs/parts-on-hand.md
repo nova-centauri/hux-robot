@@ -14,7 +14,7 @@ Two Pololu 4752 gearmotors are now received. The labels, the condition and the t
 
 The wheels are not the planned Pololu 3278 wheels of 100 × 24 mm. The 1435 wheel is 90 mm in diameter and 10 mm wide. It attaches to the 1083 hub with screws. The model, the simulation, the sizing screen and the R05 CAD still use a wheel of 100 × 25 mm. Measure the wheel, the hub and the mounted offset, then update the geometry or return to the planned wheel. The wheel still hangs on the gearbox shaft.
 
-The order has no DRV8874 driver. No receipt for a second driver, a battery, the kill-chain parts or the JST XH kit is recorded. Record each item, with its source, when the user identifies it. Recorded spend is now **$314.42**, with **$585.58** remaining in the $900 plan.
+The order has no DRV8874 driver. The user reports two DRV8874 drivers on hand. No receipt for the second driver, a battery, the kill-chain parts or the JST XH kit is recorded. Record each item, with its source, when the user identifies it. Recorded spend is now **$314.42**, with **$585.58** remaining in the $900 plan.
 
 **2026-10-15 servo arrival:** the user reports that **two ST3215 servos are received**. The labels, the 12 V variant check, the condition and the bus IDs are not recorded. The half-duplex TTL interface is not selected. Start the servo stages of the [single-leg bench plan](one-leg-bench.md) after the [electronics bench](electronics-bench-guide.md) stages. Recorded spend stays $173.70.
 
@@ -68,7 +68,7 @@ Purchased parts count as new cash spend. We infer no reuse credit.
 | SparkFun LSM6DSO Qwiic IMU | 1 received per user 2026-10-03; untested; individual price unshown within the $30.58 controller/IMU order | Main SPI and data-ready sensing; replaces the earlier LSM6DSOX choice after qualification | $0 |
 | Pololu 4752 encoder gearmotors | 2 received, untested. The first by 2026-10-02, part of the $88.34 Pololu order. The second delivered 2026-12-12, part of the $118.48 Pololu order. $60.95 goods each | Dry-fit the received motor, then qualify one restrained wheel channel | $0 |
 | ST3215 12 V servos | 2 received per user 2026-10-15; untested; labels unchecked; $42.38 goods + $12.40 shipping = $54.78; 12 V variant confirmed by user at order | Next version: powered hips. V1-PROOF does not use them (2026-10-16) | $0 |
-| Pololu 4035 DRV8874 drivers | Received per user 2026-10-02, untested; total delivered count pending; receipt covers 1 at $11.94 goods | H-bridge and current limiting for each wheel motor; confirm coverage of both channels | $0 |
+| Pololu 4035 DRV8874 drivers | 2 on hand per user 2026-12-19, untested. The receipt covers 1 at $11.94 goods. The source of the second is not recorded | H-bridge and current limiting for each wheel motor | $0 |
 | 3D-printed mechanical parts | R05 plates 1–3 printed, frame assembled per user 2026-10-16, hip holes agree per user; plate 4 in print, plate 5 next. R01, R03 and R04 parts superseded | R05 body with legs locked at 30° | $0 |
 | Servo interface / adapter | Waveshare servo board, $13.77 per user 2026-10-16; delivery unconfirmed | Next version only. Half-duplex TTL commands and feedback | $0 |
 | DC step-down converters | 5-pack, $8.47 per user 2026-10-16; model, rating and delivery unconfirmed | 5 V logic rail candidate after a rating and load check | $0 |

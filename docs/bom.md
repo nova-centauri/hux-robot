@@ -28,7 +28,7 @@
 - **Waveshare:** The user reports $13.77 for a Waveshare servo board, recorded 16 October. It is the half-duplex interface for the ST3215 servos, which are for the next version. The model, the charge breakdown and the delivery status are not recorded.
 - **Pololu:** Ordered 8 December. The order e-mail lists the items and the $118.48 total. UPS delivered the package on 12 December. On 19 December the user reports that all the BOM parts are on hand. The labels, the inspection and the tests are not recorded. The wheels are 90 × 10 mm, not the 100 × 24 mm wheels of the model.
 
-**Recorded wheel orders cover 2 of 2 motors and 1 of 2 drivers. Not covered by recorded orders: 0 motors and 1 driver.** Recorded quantities do not yet establish a complete wheel motor/driver pair. Confirm the total received driver count before you buy another driver.
+**Recorded wheel orders cover 2 of 2 motors and 1 of 2 drivers. Not covered by recorded orders: 0 motors and 1 driver.** Recorded quantities do not yet establish a complete wheel motor/driver pair. The user reports 2 drivers on hand, so do not buy another driver. The receipts do not cover the second driver.
 
 Recorded leg orders cover 2 of 2 ST3215 servos, with 0 still needed. The servos are received and stay in stock for the next version, because V1-PROOF has no powered hips. Check that the labels say 12 V. [Motor connections and controls](v1-proof-hardware.md).
 
@@ -61,11 +61,11 @@ On 2026-10-16, the hip drive allowance left the plan, and the servo row became t
 
 ## Remaining shopping list
 
-Both Pololu 4752 wheel gearmotors, the Pico 2, the LSM6DSO IMU and two ST3215 servos are received. The 8 December order added 90 × 10 mm wheels and 6 mm hubs, which are smaller than the wheels in the model. The servos and the Waveshare servo board stay in stock for the next version. Confirm the second driver, the battery and the harness parts. The user reports on 19 December that all BOM parts are on hand.
+Both Pololu 4752 wheel gearmotors, two DRV8874 drivers, the Pico 2, the LSM6DSO IMU and two ST3215 servos are on hand. The 8 December order added 90 × 10 mm wheels and 6 mm hubs, which are smaller than the wheels in the model. The servos and the Waveshare servo board stay in stock for the next version. The user reports on 19 December that all BOM parts are on hand. Confirm the battery and the harness parts.
 
 | Part / assembly | What remains | Next step |
 | --- | --- | --- |
-| DRV8874 wheel driver and current-limit passives | Confirm coverage for 2 wheel channels. R05 needs two drivers. The recorded receipts cover one. The 8 December order has no driver. On 19 December the user reports that all BOM parts are on hand, but no second driver receipt is recorded. Confirm the driver count before you buy one more Pololu 4035: $11.94 goods, checked 2026-10-16. | Check stock first |
+| DRV8874 current-limit passives | Current-limit passives for 2 wheel channels. The user reports two DRV8874 drivers on hand on 19 December. Confirm the current-limit resistors and the other passives for both channels before you buy more. | Check stock first |
 | Leg reductions, shafts, pivots, bearings, stops and lock pins | Hardware for both legs. Next version only. V1-PROOF locks the legs at 30° with the printed lock links. | Future · unscoped |
 | Manual input / deadman link | 1 usable control link. Confirm a laptop/gamepad or a compatible receiver/transmitter before you buy replacements. | Check stock first |
 | Compatible 3S battery | 1 pack. Buy only if no compatible pack is on hand. Approximately 2.2 Ah, maximum 106 × 35 × 25 mm for the R05 tray. The model, cell count and condition of any current pack are unconfirmed. | Check stock first |

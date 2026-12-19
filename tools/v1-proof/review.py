@@ -31,7 +31,10 @@ def purchase_quantities(version):
         if type(planned) is not int or planned < 0:
             planned = None
         missing = None if planned is None or ordered is None else max(0, planned - ordered)
-        counts[part_id] = {"planned": planned, "ordered": ordered, "missing": missing}
+        received = part.get("receivedQuantity")
+        if type(received) is not int or received < 0:
+            received = None
+        counts[part_id] = {"planned": planned, "ordered": ordered, "missing": missing, "received": received}
     return counts
 
 
@@ -50,7 +53,11 @@ def quantity_summary(counts):
         wheel = "Recorded quantities do not yet establish a complete wheel motor/driver pair."
     legs = (f"Recorded leg orders cover {show(servo['ordered'])} of {show(servo['planned'])} ST3215 servos, "
             f"with {show(servo['missing'])} still needed.")
-    return [f"**{coverage}** {wheel} Confirm the total received driver count before you buy another driver.", "", legs]
+    if driver["received"] is not None and driver["planned"] is not None and driver["received"] >= driver["planned"]:
+        stock = f"The user reports {driver['received']} drivers on hand, so do not buy another driver. The receipts do not cover the second driver."
+    else:
+        stock = "Confirm the total received driver count before you buy another driver."
+    return [f"**{coverage}** {wheel} {stock}", "", legs]
 
 
 def purchase_report(c, plan):

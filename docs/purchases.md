@@ -4,7 +4,7 @@
 
 UPS delivered the package on December 12. **$585.58 remains** under the $900 plan.
 
-The wheels are not the Pololu 3278 wheels (100 × 24 mm) of the plan. The model, the simulation and the R05 CAD still use a 100 × 25 mm wheel. The order has no DRV8874 driver. On December 19, the user reports that all the BOM parts are on hand. No receipt for a second driver, a battery or the kill-chain parts is recorded.
+The wheels are not the Pololu 3278 wheels (100 × 24 mm) of the plan. The model, the simulation and the R05 CAD still use a 100 × 25 mm wheel. The order has no DRV8874 driver. On December 19, the user reports that all the BOM parts are on hand, with two DRV8874 drivers. No receipt for the second driver, a battery or the kill-chain parts is recorded.
 
 **Updated 2026-10-16: $195.94 recorded spend.** The user reports two more purchases: a 5-pack of DC step-down converters for **$8.47** and a Waveshare servo board for **$13.77**. The vendor of the converters, the models, the charge breakdowns and the delivery status are not recorded. **$704.06 remains** under the $900 plan.
 
@@ -26,7 +26,7 @@ The Amazon order does not show the item prices, shipping, tax and payment date. 
 | Pololu **1083**, universal aluminum mounting hub, 6 mm shaft, 2-pack | **1 pack** | $12.95 | $12.95 | Delivered 2026-12-12 |
 | Pololu **2595**, 4-channel bidirectional logic level shifter | **2** | $3.49 | $6.98 | Delivered 2026-12-12 |
 | Pololu **2604**, 30 AWG stranded wire, yellow, 100 ft | **1** | $9.95 | $9.95 | Delivered 2026-12-12 |
-| Pololu **4035**, DRV8874 Single Brushed DC Motor Driver Carrier | **1** | $11.94 | $11.94 | Drivers received per user 2026-10-02; total received count pending; untested |
+| Pololu **4035**, DRV8874 Single Brushed DC Motor Driver Carrier | **1** | $11.94 | $11.94 | Received per user 2026-10-02; the user reports two drivers on hand 2026-12-19; untested |
 | Waveshare **22414**, ST3215 servo series; **12 V variant confirmed by user** | **2** | $21.19 | $42.38 | Received per user 2026-10-15; kept for the next version |
 | DC step-down converters, 5-pack | **5** | Not recorded | Not recorded | $8.47 total per user 2026-10-16; delivery unconfirmed |
 | Waveshare servo board | **1** | Not recorded | Not recorded | $13.77 total per user 2026-10-16; delivery unconfirmed; next version |
@@ -59,7 +59,7 @@ The hard all-in limit remains strictly below $1,000. [Full budget](bom.md).
 
 - **The first wheel channel:** the received Pololu 4752 gearmotor connects through a harness to a received DRV8874 driver. Connect them after the identification and electrical checks. The encoder of the gearmotor feeds the Pico 2 through level conversion. [Connection plan](v1-proof-hardware.md).
 - **The two leg actuators:** the two ST3215 servos define the planned reduced leg drive. This choice is subject to the arrival-label check and the 9 V mounted-load qualification.
-- **The full robot:** still two wheel motors, two drivers and two leg servos. **Paid receipts cover two wheel motors and one driver.** Confirm the delivered driver count and any more orders before you buy another driver. The one-channel bench is part of the same robot budget.
+- **The full robot:** still two wheel motors, two drivers and two leg servos. **Paid receipts cover two wheel motors and one driver.** On December 19, the user reports two drivers on hand. Do not buy another driver. The source and cost of the second driver are not recorded. The one-channel bench is part of the same robot budget.
 - **Controller and IMU:** one Pico 2 and one LSM6DSO IMU are received, untested. The received LSM6DSO IMU replaces the earlier Adafruit LSM6DSOX selection. This replacement is subject to arrival identification and qualification. Start with the USB/LED checks, then do the raw sensor readback and the timing check. [Connection baseline](v1-proof-hardware.md).
 - **Support parts:** the December 8 order supplied the wheels, the hubs, two level shifters and 30 AWG wire. The servo bus interface, the current-limit passives, the protected power and the rest of the wire harness still need inventory/receipt confirmation. A bench supply is available, but it is not yet rated or qualified.
 
